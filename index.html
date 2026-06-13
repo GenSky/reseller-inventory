@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseller Inventory Tracker with Aging &amp; Dead Stock (Free)</title>
+  <meta name="description" content="Track reselling inventory, see what's aging into dead stock, and know how much cash is tied up. Local-first, CSV import/export, no login. Free and private." />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="Reseller Inventory Tracker (Aging & Dead Stock)" />
+  <meta property="og:description" content="Track inventory, aging buckets, capital tied up, and realized profit. Local-first and free." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Reseller Inventory Tracker</h1>
+      <p class="sub">Know what's in stock, what's <strong>aging into dead stock</strong>, and how much cash is tied up. Local-first — your data stays in your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Summary cards -->
+    <section class="summary" id="summary" aria-label="Inventory summary"></section>
+
+    <div class="grid">
+      <!-- Add item -->
+      <section class="panel add-panel" aria-label="Add inventory item">
+        <h2>Add item</h2>
+        <form id="addForm" class="fields">
+          <label class="field"><span>Item name</span>
+            <input id="f_name" type="text" required placeholder="e.g. Nike windbreaker (L)" /></label>
+          <div class="field-row">
+            <label class="field"><span>Cost (COGS)</span>
+              <div class="money"><span>$</span><input id="f_cost" type="number" min="0" step="0.01" inputmode="decimal" required /></div></label>
+            <label class="field"><span>List price</span>
+              <div class="money"><span>$</span><input id="f_list" type="number" min="0" step="0.01" inputmode="decimal" /></div></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Date acquired</span>
+              <input id="f_date" type="date" required /></label>
+            <label class="field"><span>Platform</span>
+              <input id="f_platform" type="text" list="platforms" placeholder="eBay, Mercari…" />
+              <datalist id="platforms"><option>eBay</option><option>Mercari</option><option>Poshmark</option><option>Depop</option><option>Facebook</option></datalist>
+            </label>
+          </div>
+          <button class="btn" type="submit">＋ Add to inventory</button>
+        </form>
+      </section>
+
+      <!-- Inventory -->
+      <section class="panel" aria-label="Inventory list">
+        <div class="panel-head">
+          <h2>Inventory</h2>
+          <div class="panel-actions">
+            <select id="filterStatus" class="sel" aria-label="Filter by status">
+              <option value="active">Active</option>
+              <option value="sold">Sold</option>
+              <option value="all">All</option>
+            </select>
+            <button id="importBtn" class="btn btn-ghost small" type="button">⬆ Import</button>
+            <input id="importFile" type="file" accept=".csv" class="hidden" />
+            <button id="exportBtn" class="btn btn-ghost small" type="button">⬇ CSV</button>
+          </div>
+        </div>
+        <div class="items-scroll">
+          <table class="items" id="itemsTable">
+            <thead>
+              <tr>
+                <th>Item</th><th class="num">Cost</th><th class="num">List</th>
+                <th class="num">Days</th><th>Age</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+        <p id="itemsEmpty" class="muted small">No items yet. Add your first item — everything is stored only in your browser.</p>
+      </section>
+    </div>
+
+    <section class="note">
+      <p><strong>Aging buckets:</strong> 0–30 days (fresh), 31–90 days (watch), <strong>90+ days (dead stock)</strong> — the cash that's been sitting longest. Mark items sold to record realized profit and your sell-through rate. All data is local; export to CSV to back it up.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted small">Local-first &amp; private — no account, no tracking. Pairs with the
+      <a href="../reseller-profit-calc/index.html">Reseller Net Profit Calculator</a>.</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
